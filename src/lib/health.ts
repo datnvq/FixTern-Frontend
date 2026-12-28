@@ -1,0 +1,15 @@
+export type BackendStatus = "ok" | "error";
+
+// Nhận fetch làm tham số để test được mà không cần chạy backend.
+export async function checkBackend(
+  fetcher: typeof fetch = fetch,
+): Promise<BackendStatus> {
+  try {
+    const response = await fetcher("/api/health");
+    if (!response.ok) return "error";
+    const body = await response.json();
+    return body.status === "ok" ? "ok" : "error";
+  } catch {
+    return "error";
+  }
+}

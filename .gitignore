@@ -40,5 +40,5 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# file mẫu biến môi trường được commit
+# keep the example env file in git
 !.env.example

@@ -9,7 +9,8 @@ describe("checkBackend", () => {
   });
 
   it("báo lỗi khi backend trả mã lỗi", async () => {
-    const fakeFetch = async () => new Response("", { status: 500 });
+    const fakeFetch = async () =>
+      Response.json({ status: "ok" }, { status: 500 });
 
     expect(await checkBackend(fakeFetch)).toBe("error");
   });

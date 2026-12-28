@@ -1,6 +1,6 @@
 export type BackendStatus = "ok" | "error";
 
-// Nhận fetch làm tham số để test được mà không cần chạy backend.
+// fetch is a parameter so this can be tested without a running backend.
 export async function checkBackend(
   fetcher: typeof fetch = fetch,
 ): Promise<BackendStatus> {
